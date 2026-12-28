@@ -1,256 +1,121 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Calendar, Tag, ExternalLink, Github } from 'lucide-react';
-import projectsData from '@/data/projects.json';
-import siteData from '@/data/site.json';
-import TableauEmbed from '@/app/components/TableauEmbed.js';
-import PowerBIEmbed from '@/app/components/PowerBIEmbed';
-import FlaskEmbed from '@/app/components/FlaskEmbed';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import DemoEmbed from '@/app/components/DemoEmbed';
+import data from '@/data/projects.json';
 
-const embedSectionTitles = {
-  tableau: 'Interactive Dashboard',
-  powerbi: 'Interactive Dashboard',
-  flask: 'Live Application',
-  render: 'Live Application',
-};
+const { projects, categories } = data;
+const isLink = (url) => url && url !== '#';
 
-export default function ProjectPage({ params }) {
-  const project = projectsData.projects.find(p => p.slug === params.slug);
-  const ragDemoUrl = siteData.ragDemoUrl;
-  const isRagProject = project?.slug === 'construction-rag-pipeline';
-  const embedUrl = isRagProject && ragDemoUrl ? ragDemoUrl : project?.embedUrl;
-  const liveUrl = isRagProject && ragDemoUrl ? ragDemoUrl : project?.liveUrl;
+export const dynamicParams = false;
 
-  if (!project) {
-    return (
-      <div className="project-not-found">
-        <div className="project-not-found-content">
-          <h1 className="project-not-found-title">
-            Project Not Found
-          </h1>
-          <Link href="/" className="project-not-found-link">
-            <ArrowLeft size={20} /> Back to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
 
-  // Check if this is a Tableau project
-  const isTableauProject = project.tableauUrl || project.tags?.includes("Tableau");
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  return { title: project?.title, description: project?.description };
+}
+
+export default async function ProjectPage({ params }) {
+  const { slug } = await params;
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  const hasDemo = project.embedType && isLink(project.embedUrl);
+  const isApp = hasDemo && ['render', 'flask'].includes(project.embedType);
+  const { cover } = project;
 
   return (
-    <div className="project-detail-container">
-      {/* Header */}
-      <header className="project-detail-header">
-        <div className="project-detail-header-content">
-          <Link href="/#projects" className="project-detail-back-link">
-            <ArrowLeft size={20} /> Back to Portfolio
-          </Link>
+    <article className="wrap detail">
+      <header className="detail-head">
+        <h1>{project.title}</h1>
+        <div className="detail-intro">
+          <p className="detail-summary">{project.summary}</p>
+          <div className="actions">
+            {isLink(project.liveUrl) && (
+              <a className="button button-secondary" href={project.liveUrl}>Open full page</a>
+            )}
+            {isLink(project.githubUrl) && (
+              <a className="button button-secondary" href={project.githubUrl}>Source code</a>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <article className="project-detail-article">
-        {/* Title Section */}
-        <div className="project-detail-title-section">
-          <h1 className="project-detail-title">
-            {project.title}
-          </h1>
+      {hasDemo && <DemoEmbed project={project} />}
+      {!hasDemo && !project.screenshots?.length && cover && (
+        <figure className="shot">
+          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} priority />
+          {cover.caption && <figcaption>{cover.caption}</figcaption>}
+        </figure>
+      )}
+      {project.screenshots?.map((shot) => (
+        <figure key={shot.src} className="shot">
+          <Image src={shot.src} alt={shot.alt} width={shot.width ?? 1200} height={shot.height ?? 750} />
+          {shot.caption && <figcaption>{shot.caption}</figcaption>}
+        </figure>
+      ))}
 
-          {/* Meta Information */}
-          <div className="project-detail-meta">
-            <div className="project-detail-meta-item">
-              <Calendar size={16} />
-              {project.date}
-            </div>
-            <div className="project-detail-meta-item">
-              <Tag size={16} />
-              {projectsData.categories.find(c => c.id === project.category)?.name || project.category}
-            </div>
-          </div>
-
-          {/* Tags */}
-          <div className="project-detail-tags">
-            {project.tags.map((tag, index) => (
-              <span key={index} className="project-detail-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Links */}
-          <div className="project-detail-links">
-            {liveUrl && liveUrl !== '#' && !project.tableauUrl && (
-              <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-detail-link-primary"
-              >
-                <ExternalLink size={16} /> View Live Demo
-              </a>
-            )}
-            {project.githubUrl && project.githubUrl !== '#' && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-detail-link-secondary"
-              >
-                <Github size={16} /> View Code
-              </a>
-            )}
-          </div>
-        </div>
-
-        
-            {project.embedType && embedUrl && (
-              <section className="project-detail-section">
-                <h2 className="project-detail-section-title">
-                  {embedSectionTitles[project.embedType] || 'Interactive Demo'}
-                </h2>
-                <div className="embed-container">
-                  {project.embedType === 'tableau' && (
-                    <TableauEmbed
-                      url={embedUrl}
-                      {...(project.embedConfig || {})}
-                    />
-                  )}
-                  {project.embedType === 'powerbi' && (
-                    <PowerBIEmbed
-                      url={embedUrl}
-                      {...(project.embedConfig || {})}
-                    />
-                  )}
-                  {(project.embedType === 'flask' || project.embedType === 'render') && (
-                    <FlaskEmbed
-                      url={embedUrl}
-                      title={project.title}
-                      {...(project.embedConfig || {})}
-                    />
-                  )}
-                </div>
-              </section>
-            )}
-
-        {/* Project Content */}
-        <div className="project-detail-content">
-          {/* Summary */}
-          <section className="project-detail-section">
-            <h2 className="project-detail-section-title">
-              Overview
-            </h2>
-            <p className="project-detail-section-text">
-              {project.summary}
-            </p>
-          </section>
-
-          {project.screenshots?.length > 0 && (
-            <section className="project-detail-section">
-              <h2 className="project-detail-section-title">
-                Screenshots
-              </h2>
-              <div className="project-screenshots">
-                {project.screenshots.map((shot, index) => (
-                  <figure key={index} className="project-screenshot">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={1200}
-                      height={750}
-                      className="project-screenshot-image"
-                    />
-                    {shot.caption && (
-                      <figcaption className="project-screenshot-caption">
-                        {shot.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Tableau Embed - Show early if it's a Tableau project */}
-          {isTableauProject && project.tableauUrl && (
-            <section className="project-detail-section">
-              <h2 className="project-detail-section-title">
-                Interactive Dashboard
-              </h2>
-              <div className="tableau-embed-container">
-                <TableauEmbed
-                  url={project.tableauUrl}
-                  height="800px"
-                  width="100%"
-                />
-              </div>
-            </section>
-          )}
-
-          {/* Challenge */}
+      <div className="detail-body">
+        <div className="detail-story">
           {project.challenge && (
-            <section className="project-detail-section">
-              <h2 className="project-detail-section-title">
-                The Challenge
-              </h2>
-              <p className="project-detail-section-text">
-                {project.challenge}
-              </p>
+            <section>
+              <h2>The challenge</h2>
+              <p>{project.challenge}</p>
             </section>
           )}
-
-          {/* Solution */}
           {project.solution && (
-            <section className="project-detail-section">
-              <h2 className="project-detail-section-title">
-                The Solution
-              </h2>
-              <p className="project-detail-section-text">
-                {project.solution}
-              </p>
+            <section>
+              <h2>The solution</h2>
+              <p>{project.solution}</p>
             </section>
           )}
-
-          {/* Results */}
-          {project.results && project.results.length > 0 && (
-            <section className="project-detail-section">
-              <h2 className="project-detail-section-title">
-                Key Results
-              </h2>
-              <ul className="project-detail-results-list">
-                {project.results.map((result, index) => (
-                  <li key={index} className="project-detail-result-item">
-                    <span className="project-detail-result-icon">✓</span>
-                    {result}
-                  </li>
-                ))}
-              </ul>
+          {project.results?.length > 0 && (
+            <section>
+              <h2>Results</h2>
+              <ul>{project.results.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           )}
-
-          {/* Technologies */}
-          <section className="project-detail-section">
-            <h2 className="project-detail-section-title">
-              Technologies Used
-            </h2>
-            <div className="project-detail-technologies">
-              {project.technologies.map((tech, index) => (
-                <span key={index} className="project-detail-tech-tag">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </section>
+          {isApp && cover?.caption && (
+            <section>
+              <h2>About the image</h2>
+              <p>{cover.caption}</p>
+            </section>
+          )}
         </div>
-      </article>
-    </div>
-  );
-}
+        <dl className="detail-facts">
+          <div>
+            <dt>Date</dt>
+            <dd>{project.date}</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>{categories.find((c) => c.id === project.category)?.name ?? project.category}</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>{project.technologies.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Features</dt>
+            <dd>
+              <ul>{project.features.map((item) => <li key={item}>{item}</li>)}</ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
 
-// Generate static params for all projects
-export async function generateStaticParams() {
-  return projectsData.projects.map(project => ({
-    slug: project.slug
-  }));
+      {next !== project && (
+        <nav className="next-project" aria-label="Next project">
+          <p>Next project</p>
+          <Link href={`/projects/${next.slug}/`}>{next.title}</Link>
+        </nav>
+      )}
+    </article>
+  );
 }

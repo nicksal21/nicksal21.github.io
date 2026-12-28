@@ -10,8 +10,8 @@ class ProjectManager:
         self.root.title("Data Science Portfolio - Project Manager")
         self.root.geometry("1200x800")
         
-        # File path (same directory)
-        self.json_file = "projects.json"
+        # projects.json sits next to this script, whatever folder it is run from
+        self.json_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "projects.json")
         
         # Load data
         self.data = self.load_json()
@@ -204,8 +204,6 @@ class ProjectManager:
             ("Slug* (URL-friendly)", "slug", "entry"),
             ("Description*", "description", "text"),
             ("Category*", "category", "combo"),
-            ("Icon", "icon", "combo"),
-            ("Icon Color", "iconColor", "entry"),
             ("Date", "date", "entry"),
         ]
         
@@ -225,8 +223,6 @@ class ProjectManager:
                 if key == "category":
                     # Get categories dynamically
                     values = [cat['id'] for cat in self.data['categories']]
-                elif key == "icon":
-                    values = ["LineChart", "Layers", "BrainCircuit", "TrendingUp", "AreaChart", "BarChart3"]
                 field = ttk.Combobox(self.editor_frame, width=47, values=values)
                 field.grid(row=row, column=1, sticky=(tk.W, tk.E), pady=5, padx=5)
             
@@ -320,8 +316,11 @@ class ProjectManager:
         if not self.current_project:
             return
         
+        # Clear first, so a value from the last project can't carry over into this one
+        self.clear_fields()
+        
         # Load simple fields
-        simple_fields = ['title', 'slug', 'category', 'icon', 'iconColor', 'date', 'liveUrl', 'githubUrl']
+        simple_fields = ['title', 'slug', 'category', 'date', 'liveUrl', 'githubUrl']
         for key in simple_fields:
             if key in self.fields and key in self.current_project:
                 field = self.fields[key]
@@ -400,8 +399,6 @@ class ProjectManager:
         self.clear_fields()
         
         # Set defaults
-        self.fields['iconColor'].delete(0, tk.END)
-        self.fields['iconColor'].insert(0, '#7D9D7F')
         self.fields['date'].delete(0, tk.END)
         self.fields['date'].insert(0, datetime.now().strftime('%B %Y'))
         self.fields['liveUrl'].delete(0, tk.END)
@@ -427,18 +424,18 @@ class ProjectManager:
                 messagebox.showerror("Error", f"'{key}' is required!")
                 return
         
-        # Build project object
-        project = {
+        # Start from the existing entry, so keys this form doesn't show
+        # (cover, embedType, embedUrl, screenshots...) are kept
+        project = dict(self.current_project) if self.current_project else {}
+        project.update({
             'title': self.get_field_value('title'),
             'slug': self.get_field_value('slug'),
             'description': self.get_field_value('description'),
             'category': self.get_field_value('category'),
-            'icon': self.get_field_value('icon') or 'BarChart3',
-            'iconColor': self.get_field_value('iconColor') or '#7D9D7F',
             'date': self.get_field_value('date') or datetime.now().strftime('%B %Y'),
             'liveUrl': self.get_field_value('liveUrl') or '#',
             'githubUrl': self.get_field_value('githubUrl') or '#',
-        }
+        })
         
         # Add array fields
         array_fields = ['features', 'libraries', 'tags', 'technologies', 'results']

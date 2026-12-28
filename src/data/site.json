@@ -1,8 +1,18 @@
 {
+  "name": "Nicholas Salazar",
+  "headline": "I build AI tools and dashboards that make complex data usable.",
+  "intro": [
+    "I’m Nicholas Salazar, an AI engineer and data analyst. I specialize in RAG pipelines, applied machine learning and interactive data visualization.",
+    "With a background in both computer science and statistics, I bridge the gap between robust analysis and user-friendly interfaces."
+  ],
+  "availability": {
+    "open": true,
+    "label": "Available for new projects",
+    "text": "I’m currently available for freelance work and consulting. I typically respond within 24 hours."
+  },
   "contact": {
     "email": "nicholas.salazar316@gmail.com",
     "github": "https://github.com/nicksal21",
     "linkedin": "https://www.linkedin.com/in/nsalazar-2022/"
-  },
-  "ragDemoUrl": "https://fl2023-residential-code-rag-assistant.onrender.com"
+  }
 }

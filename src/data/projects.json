@@ -6,8 +6,6 @@
       "title": "NEXRAD Radar Pro",
       "description": "Full-stack NEXRAD Level II radar viewer with multi-layer reflectivity, velocity, and spectral width maps plus AI storm analysis.",
       "category": "visualization",
-      "icon": "Layers",
-      "iconColor": "#4A7C9E",
       "libraries": [
         "React",
         "Leaflet",
@@ -54,7 +52,16 @@
       "embedConfig": {
         "height": "800px",
         "width": "100%"
-      }
+      },
+      "cover": {
+        "src": "/projects/nexrad-weather-pro/cover.webp",
+        "alt": "Weather radar scan showing a large storm system with its strongest cells to the southwest",
+        "caption": "Storms around Chicago on July 15, 2020: an archived National Weather Service scan, drawn with this app's rendering code and recolored for this site.",
+        "width": 1300,
+        "height": 1300,
+        "bleed": true
+      },
+      "demoNote": "Search by radar station, such as KTBW, without a key. City and ZIP searches and storm analysis need your own Gemini API key."
     },
     {
       "id": 3,
@@ -62,8 +69,6 @@
       "title": "Construction Document RAG Pipeline",
       "description": "Flask-based RAG demo over 2023 Florida Residential Building Code markdown chapters with LangChain and OpenAI.",
       "category": "ml",
-      "icon": "BrainCircuit",
-      "iconColor": "#5A7A5C",
       "libraries": [
         "LangChain",
         "OpenAI",
@@ -108,7 +113,15 @@
       "embedConfig": {
         "height": "720px",
         "width": "100%"
-      }
+      },
+      "cover": {
+        "src": "/projects/construction-rag-pipeline/cover.webp",
+        "alt": "Scatter plot of building code passages forming clusters by trade",
+        "caption": "Passages from the code, placed so that similar meanings sit close together. Tan is mostly building and structure, teal is mechanical and gas, and blue is plumbing. The app answers a question from the five passages nearest to it.",
+        "width": 1400,
+        "height": 875
+      },
+      "demoNote": "You need your own OpenAI API key to ask a question."
     },
     {
       "id": 5,
@@ -116,8 +129,6 @@
       "title": "Freelance Work Tracker",
       "description": "Desktop app for logging freelance hours and earnings, visualizing productivity trends, and estimating self-employment taxes.",
       "category": "analytics",
-      "icon": "Briefcase",
-      "iconColor": "#6B8E7B",
       "libraries": [
         "CustomTkinter",
         "Matplotlib",
@@ -167,15 +178,20 @@
           "alt": "Tax Estimator showing income summary, tax breakdown donut chart, and quarterly estimates",
           "caption": "Tax Estimator — AGI, deductions, and quarterly payment schedule"
         }
-      ]
+      ],
+      "cover": {
+        "src": "/projects/freelance-tracker/cover.webp",
+        "alt": "Line chart of daily freelance earnings rising over time",
+        "caption": "Earnings over time, redrawn from the app's dashboard.",
+        "width": 1400,
+        "height": 875
+      }
     },
     {
       "title": "Tuberculosis Visualization",
       "slug": "tb-visualizer",
       "description": "Interactive visualization of tuberculosis prevalence data across different regions and time periods",
       "category": "visualization",
-      "icon": "AreaChart",
-      "iconColor": "#7D9D7F",
       "date": "October 2025",
       "liveUrl": "https://public.tableau.com/views/TB_per_capita/TuberculosisallformsPrevalenceperCapita?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
       "githubUrl": "#",
@@ -212,15 +228,20 @@
       "summary": "An interactive Tableau dashboard visualizing tuberculosis prevalence data globally, enabling public health insights through geographic and temporal analysis.",
       "challenge": "Presenting complex epidemiological data in an accessible format that allows both researchers and the public to understand tuberculosis trends.",
       "solution": "",
-      "id": 1
+      "id": 1,
+      "cover": {
+        "src": "/projects/tb-visualizer/cover.webp",
+        "alt": "World map shaded by tuberculosis prevalence per capita in 1990",
+        "caption": "Prevalence per capita in 1990, the first year in the dashboard.",
+        "width": 872,
+        "height": 545
+      }
     },
     {
       "title": "Accidents Visualization",
       "slug": "bi-test-visualizer",
       "description": "Interactive visualization of accidents data across years",
       "category": "visualization",
-      "icon": "AreaChart",
-      "iconColor": "#7D9D7F",
       "date": "October 2025",
       "liveUrl": "https://app.powerbi.com/view?r=eyJrIjoiYzY0ZmFjNjgtOTk1ZC00MmQ0LWE1MzAtOTIxOTZlY2RmOWQ1IiwidCI6ImNmODcxODZlLTYyMWQtNDBjMi1iMmQ0LTFhZWIwMDdiMTFkZSIsImMiOjJ9",
       "githubUrl": "#",
@@ -256,7 +277,14 @@
       "summary": "An interactive Power BI dashboard visualizing accidents data over the years, enabling insights through temporal analysis.",
       "challenge": "Presenting complex accident data in an accessible format that allows both researchers and the public to understand trends.",
       "solution": "",
-      "id": 2
+      "id": 2,
+      "cover": {
+        "src": "/projects/bi-test-visualizer/cover.webp",
+        "alt": "Bar chart of the yearly change in fatal crashes from 1995 to 2022, with the largest rise in 2021 and the largest fall in 2009",
+        "caption": "Change in fatal crashes from the year before, 1995 to 2022, redrawn from the dashboard.",
+        "width": 1400,
+        "height": 875
+      }
     }
   ],
   "categories": [
