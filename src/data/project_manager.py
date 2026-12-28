@@ -10,8 +10,8 @@ class ProjectManager:
         self.root.title("Data Science Portfolio - Project Manager")
         self.root.geometry("1200x800")
         
-        # File path (same directory)
-        self.json_file = "projects.json"
+        # projects.json sits next to this script, whatever folder it is run from
+        self.json_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "projects.json")
         
         # Load data
         self.data = self.load_json()
@@ -226,7 +226,7 @@ class ProjectManager:
                     # Get categories dynamically
                     values = [cat['id'] for cat in self.data['categories']]
                 elif key == "icon":
-                    values = ["LineChart", "Layers", "BrainCircuit", "TrendingUp", "AreaChart", "BarChart3"]
+                    values = ["LineChart", "Layers", "BrainCircuit", "TrendingUp", "AreaChart", "BarChart3", "Briefcase"]
                 field = ttk.Combobox(self.editor_frame, width=47, values=values)
                 field.grid(row=row, column=1, sticky=(tk.W, tk.E), pady=5, padx=5)
             
@@ -319,6 +319,9 @@ class ProjectManager:
         """Load selected project data into editor fields"""
         if not self.current_project:
             return
+        
+        # Clear first, so a value from the last project can't carry over into this one
+        self.clear_fields()
         
         # Load simple fields
         simple_fields = ['title', 'slug', 'category', 'icon', 'iconColor', 'date', 'liveUrl', 'githubUrl']
@@ -427,8 +430,10 @@ class ProjectManager:
                 messagebox.showerror("Error", f"'{key}' is required!")
                 return
         
-        # Build project object
-        project = {
+        # Start from the existing entry, so keys this form doesn't show
+        # (embedType, embedUrl, embedConfig, screenshots...) are kept
+        project = dict(self.current_project) if self.current_project else {}
+        project.update({
             'title': self.get_field_value('title'),
             'slug': self.get_field_value('slug'),
             'description': self.get_field_value('description'),
@@ -438,7 +443,7 @@ class ProjectManager:
             'date': self.get_field_value('date') or datetime.now().strftime('%B %Y'),
             'liveUrl': self.get_field_value('liveUrl') or '#',
             'githubUrl': self.get_field_value('githubUrl') or '#',
-        }
+        })
         
         # Add array fields
         array_fields = ['features', 'libraries', 'tags', 'technologies', 'results']
