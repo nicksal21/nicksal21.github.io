@@ -142,6 +142,9 @@ p { text-wrap: pretty; }
 
 .project-text h3 { margin-bottom: .6rem; }
 .project-text p { color: var(--muted); max-width: 36rem; }
+.project-text .project-requirement, .lead .project-text > .project-requirement { margin-top: .85rem; font-weight: 700; }
+.project-text .project-requirement { color: var(--text); }
+.lead .project-text > .project-requirement { color: var(--on-plate); }
 .project-text .project-meta { display: flex; flex-direction: column; margin-top: .85rem; font-size: .95rem; }
 .project-meta span:first-child { color: var(--text); font-weight: 600; }
 .lead .project-meta span:first-child { color: var(--on-plate); }
@@ -201,7 +204,13 @@ p { text-wrap: pretty; }
 .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
 .demo-bar p { flex: 1 1 20rem; max-width: 46rem; color: var(--muted); font-size: 1rem; }
 
+.key-notice { margin-bottom: 3rem; padding: 1.75rem 2rem; border: 2px solid var(--teal); border-radius: 6px; background: var(--surface); }
+.key-notice h2 { margin-bottom: .6rem; font-size: 1.6rem; }
+.key-notice p { max-width: 46rem; }
+.key-notice a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: .25em; white-space: nowrap; }
+
 .shot { margin-bottom: 2.5rem; }
+.shot-plate img { height: min(36rem, 62vw); object-fit: cover; background: var(--plate); }
 .shot img { width: 100%; height: auto; border-radius: 4px; }
 .shot figcaption { margin-top: .75rem; color: var(--muted); font-size: 1rem; }
 

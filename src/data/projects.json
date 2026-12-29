@@ -34,7 +34,7 @@
         "End-to-end radar pipeline: S3 fetch → Level II parse → map overlay → interactive loop",
         "Multi-layer visualization across reflectivity, velocity, and spectral width",
         "Station ID search without an API key; city and zip search with Gemini geocoding",
-        "Live demo embedded in portfolio via Render"
+        "Live app hosted on Google AI Studio, with an example storm that needs no key"
       ],
       "technologies": [
         "React",
@@ -45,14 +45,8 @@
         "nexrad-level-2-data",
         "Vite"
       ],
-      "liveUrl": "https://nexrad-weather-pro.onrender.com/",
+      "liveUrl": "https://nexrad-weather-pro.ai.studio/",
       "githubUrl": "https://github.com/nicksal21/nexrad-weather-pro",
-      "embedType": "render",
-      "embedUrl": "https://nexrad-weather-pro.onrender.com/",
-      "embedConfig": {
-        "height": "800px",
-        "width": "100%"
-      },
       "cover": {
         "src": "/projects/nexrad-weather-pro/cover.webp",
         "alt": "Weather radar scan showing a large storm system with its strongest cells to the southwest",
@@ -61,7 +55,14 @@
         "height": 1300,
         "bleed": true
       },
-      "demoNote": "Search by radar station, such as KTBW, without a key. City and ZIP searches and storm analysis need your own Gemini API key."
+      "requirement": "You need your own Gemini API key for the AI storm analysis.",
+      "keyNotice": {
+        "title": "Bring your own Gemini API key",
+        "text": "AI storm analysis and city or ZIP search only work with your own key, which you enter in the app. Without one, you can still view live radar by station code, such as KTBW, or open the example storm.",
+        "linkText": "Get a Gemini API key",
+        "linkUrl": "https://aistudio.google.com/apikey"
+      },
+      "exampleUrl": "https://nexrad-weather-pro.ai.studio/?example"
     },
     {
       "id": 3,
