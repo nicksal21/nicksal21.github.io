@@ -171,18 +171,22 @@
         {
           "src": "/projects/freelance-tracker/dashboard.png",
           "alt": "Freelance Tracker dashboard with earnings KPIs and earnings-over-time chart",
-          "caption": "Dashboard — all-time summary with earnings-over-time visualization"
+          "caption": "Dashboard: all-time summary with earnings over time (sample data)",
+          "width": 1440,
+          "height": 900
         },
         {
           "src": "/projects/freelance-tracker/tax-estimator.png",
           "alt": "Tax Estimator showing income summary, tax breakdown donut chart, and quarterly estimates",
-          "caption": "Tax Estimator — AGI, deductions, and quarterly payment schedule"
+          "caption": "Tax Estimator: AGI, deductions and quarterly payment schedule (sample data)",
+          "width": 1440,
+          "height": 900
         }
       ],
       "cover": {
         "src": "/projects/freelance-tracker/cover.webp",
-        "alt": "Line chart of daily freelance earnings rising over time",
-        "caption": "Earnings over time, redrawn from the app's dashboard.",
+        "alt": "Line chart of daily earnings from sample data, 2024 to 2026",
+        "caption": "Daily earnings from made-up sample data, in the style of the app's dashboard.",
         "width": 1400,
         "height": 875
       }
