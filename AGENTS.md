@@ -59,6 +59,9 @@ order, and the first one leads the page at full width.
   get cropped. `"bleed": true` is for art with a transparent background, like the radar scan.
 - Optional live demo: `embedType` (`tableau`, `powerbi`, `flask` or `render`), `embedUrl`, `embedConfig`.
   It loads when the visitor presses a button. `demoNote` tells them what they need to use it.
+- If visitors need their own API key, set `requirement` (one bold sentence on the homepage) and
+  `keyNotice` (`title`, `text`, `linkText`, `linkUrl`) for the box on the project page.
+  `exampleUrl` adds a button to an example that needs no key.
 - Optional `screenshots`: a list of `{ "src", "alt", "caption" }`, with files in `public/`.
 
 `src/data/project_manager.py` is a desktop editor for the same file

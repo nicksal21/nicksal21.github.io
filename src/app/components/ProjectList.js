@@ -11,6 +11,7 @@ function ProjectText({ project, category }) {
         <Link href={`/projects/${project.slug}/`}>{project.title}</Link>
       </h3>
       <p>{project.description}</p>
+      {project.requirement && <p className="project-requirement">{project.requirement}</p>}
       <p className="project-meta">
         <span>{category}</span>
         <span>{project.libraries.join(', ')}</span>

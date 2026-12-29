@@ -38,7 +38,12 @@ export default async function ProjectPage({ params }) {
           <p className="detail-summary">{project.summary}</p>
           <div className="actions">
             {isLink(project.liveUrl) && (
-              <a className="button button-secondary" href={project.liveUrl}>Open full page</a>
+              <a className={hasDemo ? 'button button-secondary' : 'button button-primary'} href={project.liveUrl}>
+                {hasDemo ? 'Open full page' : 'Open the live app'}
+              </a>
+            )}
+            {isLink(project.exampleUrl) && (
+              <a className="button button-secondary" href={project.exampleUrl}>See an example, no key needed</a>
             )}
             {isLink(project.githubUrl) && (
               <a className="button button-secondary" href={project.githubUrl}>Source code</a>
@@ -47,9 +52,19 @@ export default async function ProjectPage({ params }) {
         </div>
       </header>
 
+      {project.keyNotice && (
+        <aside className="key-notice" aria-labelledby="key-notice-title">
+          <h2 id="key-notice-title">{project.keyNotice.title}</h2>
+          <p>
+            {project.keyNotice.text}{' '}
+            <a href={project.keyNotice.linkUrl}>{project.keyNotice.linkText}</a>
+          </p>
+        </aside>
+      )}
+
       {hasDemo && <DemoEmbed project={project} />}
       {!hasDemo && !project.screenshots?.length && cover && (
-        <figure className="shot">
+        <figure className={cover.bleed ? 'shot shot-plate' : 'shot'}>
           <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} priority />
           {cover.caption && <figcaption>{cover.caption}</figcaption>}
         </figure>
